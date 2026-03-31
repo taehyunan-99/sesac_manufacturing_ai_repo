@@ -1,0 +1,629 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --bg: #0f0f1a;
+    --bg2: #1a1a2e;
+    --bg3: #16213e;
+    --amber: #f59e0b;
+    --amber-light: #fcd34d;
+    --blue: #38bdf8;
+    --blue-dim: #0ea5e9;
+    --text: #f1f5f9;
+    --text-dim: #94a3b8;
+    --border: #334155;
+    --success: #34d399;
+    --danger: #f87171;
+    --warn: #fb923c;
+}
+
+body {
+    font-family: "Noto Sans KR", sans-serif;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: var(--text);
+}
+
+/* ── 슬라이드 컨테이너 ── */
+#deck {
+    width: 100vw;
+    max-width: 1280px;
+    aspect-ratio: 16/9;
+    position: relative;
+    overflow: hidden;
+}
+
+.slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+    background: var(--bg2);
+    position: relative;
+    overflow: hidden;
+}
+.slide.active {
+    display: flex;
+    align-items: stretch;
+}
+
+.slide-inner {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 36px 64px 36px 70px;
+    justify-content: flex-start;
+}
+
+/* 배경 장식 */
+.slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--amber), var(--blue-dim));
+}
+
+/* ── 공통 타이포 ── */
+.slide-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--amber);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+}
+.slide-subtitle {
+    font-size: 0.95rem;
+    color: var(--text-dim);
+    margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 16px;
+}
+.slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    justify-content: center;
+}
+
+/* ── 표 ── */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+th {
+    background: #0f172a;
+    color: var(--amber-light);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    border-bottom: 2px solid var(--amber);
+}
+td {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+    line-height: 1.5;
+}
+td:has(.badge) {
+    text-align: center;
+}
+tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.03);
+}
+tr:hover td {
+    background: rgba(245, 158, 11, 0.07);
+}
+
+/* ── 카드 ── */
+.card {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+}
+.card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--blue);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+}
+.card-value {
+    font-size: 1.9rem;
+    font-weight: 900;
+    color: var(--text);
+}
+.card-value.amber {
+    color: var(--amber);
+}
+.card-value.blue {
+    color: var(--blue);
+}
+.card-value.green {
+    color: var(--success);
+}
+.card-value.red {
+    color: var(--danger);
+}
+
+/* ── 그리드 레이아웃 ── */
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-content: center;
+    align-items: stretch;
+}
+.grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    align-content: center;
+}
+.grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    align-content: center;
+}
+
+/* ── 콜아웃 ── */
+.callout {
+    background: rgba(245, 158, 11, 0.1);
+    border-left: 4px solid var(--amber);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    font-size: 1.0rem;
+    line-height: 1.7;
+}
+.callout.blue {
+    background: rgba(56, 189, 248, 0.1);
+    border-left-color: var(--blue);
+}
+.callout.red {
+    background: rgba(248, 113, 113, 0.1);
+    border-left-color: var(--danger);
+}
+.callout.green {
+    background: rgba(52, 211, 153, 0.1);
+    border-left-color: var(--success);
+}
+
+/* ── 배지 ── */
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.badge-amber {
+    background: rgba(245, 158, 11, 0.2);
+    color: var(--amber-light);
+    border: 1px solid var(--amber);
+}
+.badge-blue {
+    background: rgba(56, 189, 248, 0.2);
+    color: var(--blue);
+    border: 1px solid var(--blue-dim);
+}
+.badge-green {
+    background: rgba(52, 211, 153, 0.2);
+    color: var(--success);
+    border: 1px solid var(--success);
+}
+.badge-red {
+    background: rgba(248, 113, 113, 0.2);
+    color: var(--danger);
+    border: 1px solid var(--danger);
+}
+
+/* ── 이미지 박스 ── */
+.img-box {
+    background: var(--bg2);
+    border: none;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 0;
+}
+.img-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* ── 태그 행 ── */
+.tag-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+
+/* ── 불릿 리스트 ── */
+.bullet-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.bullet-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 1.0rem;
+    line-height: 1.6;
+}
+.bullet-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--amber);
+    margin-top: 7px;
+    flex-shrink: 0;
+}
+.bullet-dot.blue {
+    background: var(--blue);
+}
+
+/* ── 플로우 다이어그램 ── */
+.flow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.flow-box {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 0.92rem;
+    text-align: center;
+    line-height: 1.4;
+    flex: 1;
+    min-width: 120px;
+}
+.flow-box.amber {
+    border-color: var(--amber);
+    color: var(--amber-light);
+}
+.flow-box.blue {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+.flow-arrow {
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* ── 텍스트 강조 ── */
+em {
+    color: var(--amber-light);
+    font-style: normal;
+    font-weight: 600;
+}
+strong {
+    color: var(--text);
+    font-weight: 700;
+}
+
+/* ── 슬라이드별 특수 스타일 ── */
+
+/* 표지 */
+#s1 {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 60%, #16213e 100%);
+}
+#s1 .slide-inner {
+    justify-content: center;
+    align-items: flex-start;
+}
+#s1::after {
+    content: "";
+    position: absolute;
+    right: -80px;
+    top: -80px;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(245, 158, 11, 0.12) 0%,
+        transparent 70%
+    );
+}
+.cover-tag {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--amber);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+.cover-title {
+    font-size: 3.1rem;
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+}
+.cover-title span {
+    color: var(--amber);
+}
+.cover-desc {
+    font-size: 1.35rem;
+    color: var(--text-dim);
+    line-height: 1.8;
+    margin-bottom: 32px;
+    max-width: 560px;
+}
+.cover-meta {
+    display: flex;
+    gap: 24px;
+    font-size: 1.03rem;
+    color: var(--text-dim);
+}
+.cover-meta span {
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* 목차 */
+.toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+.toc-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px 22px;
+}
+.toc-num {
+    font-size: 1.58rem;
+    font-weight: 900;
+    color: var(--amber);
+    min-width: 36px;
+    line-height: 1;
+}
+.toc-text {
+    font-size: 1.18rem;
+    line-height: 1.4;
+}
+.toc-sub {
+    font-size: 1.03rem;
+    color: var(--text-dim);
+    margin-top: 2px;
+}
+
+/* 네비게이션 */
+#nav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 12px;
+    padding: 8px 0;
+}
+.nav-btn {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 8px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+.nav-btn:hover {
+    border-color: var(--amber);
+    color: var(--amber);
+}
+#btn-pdf {
+    background: var(--amber);
+    border-color: var(--amber);
+    color: #1a1a2e;
+    font-weight: 700;
+}
+#btn-pdf:hover {
+    background: var(--amber-light);
+    border-color: var(--amber-light);
+}
+#page-info {
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    min-width: 80px;
+    text-align: center;
+}
+
+/* 변수 표 중앙 정렬 */
+.variable-table table td,
+.variable-table table th {
+    padding: 9px 14px;
+    border-bottom: 1px solid var(--border);
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+#model-compare-table td, #model-compare-table th {
+    vertical-align: middle;
+    padding: 23px 14px;
+}
+#s7 table td, #s7 table th {
+    vertical-align: middle;
+    padding: 16px 14px;
+}
+#leakage-table td, #leakage-table th {
+    vertical-align: middle;
+    padding: 16px 14px;
+}
+#s8 .callout {
+    padding: 18px 22px;
+}
+#s14 .card {
+    padding: 24px 26px;
+}
+#s15-si-table td, #s15-si-table th,
+#s15-s-table td, #s15-s-table th,
+#s16-table td, #s16-table th {
+    vertical-align: middle;
+    padding: 16px 14px;
+}
+
+#model-compare-table tr th:nth-child(4),
+#model-compare-table tr td:nth-child(4),
+#model-compare-table tr th:nth-child(6),
+#model-compare-table tr td:nth-child(6) {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+#s12 .slide-body table tr th:nth-child(3),
+#s12 .slide-body table tr td:nth-child(3) {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+#s13 .slide-body table tr th:nth-child(2),
+#s13 .slide-body table tr td:nth-child(2) {
+    text-align: center !important;
+    vertical-align: middle;
+}
+
+/* 상관관계 바 차트 (S05) */
+.corr-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    justify-content: center;
+}
+.corr-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.92rem;
+}
+.corr-label {
+    width: 160px;
+    flex-shrink: 0;
+    color: var(--text-dim);
+}
+.corr-bar-track {
+    flex: 1;
+    height: 22px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+}
+.corr-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    background: var(--amber);
+    transition: width 0.3s;
+}
+.corr-bar-fill.neg {
+    background: var(--danger);
+}
+.corr-bar-fill.warn {
+    background: var(--warn);
+}
+.corr-val {
+    width: 54px;
+    text-align: right;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.corr-note {
+    font-size: 0.82rem;
+    color: var(--danger);
+    white-space: nowrap;
+}
+
+/* 가설 핵심 카드 (S06) */
+.hypo-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+.hypo-card {
+    background: var(--bg3);
+    border-radius: 8px;
+    padding: 14px 16px;
+    border: 1px solid var(--border);
+}
+.hypo-card.adopted {
+    border-color: var(--success);
+}
+.hypo-card.leak {
+    border-color: var(--warn);
+}
+.hypo-card-num {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+}
+.hypo-card-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+.hypo-card-stat {
+    font-size: 0.88rem;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+}
+
+@media print {
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+    body {
+        margin: 0;
+        padding: 0;
+        background: var(--bg) !important;
+    }
+    #nav {
+        display: none !important;
+    }
+    #deck {
+        width: 100%;
+    }
+    .slide {
+        display: flex !important;
+        opacity: 1 !important;
+        position: relative !important;
+        width: 100% !important;
+        height: 100vh !important;
+        page-break-after: always;
+        break-after: page;
+        box-sizing: border-box;
+    }
+}
