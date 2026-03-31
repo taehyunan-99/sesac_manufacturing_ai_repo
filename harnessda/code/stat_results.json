@@ -1,0 +1,662 @@
+{
+  "data_info": {
+    "path": "harnessda/data/cleaned/용선품질_Si-S_예측_cleaned.csv",
+    "rows": 2880,
+    "cols": 20
+  },
+  "alpha": 0.05,
+  "results": [
+    {
+      "title": "풍구온도(℃)와 Si 실측(%)의 상관분석",
+      "question": "풍구온도(℃)와 Si 실측(%) 사이에 유의한 상관관계가 있는가?",
+      "x_var": "풍구온도(℃)",
+      "y_var": "Si 실측(%)",
+      "h0": "풍구온도(℃)와 Si 실측(%) 사이에 유의한 상관이 없다",
+      "h1": "풍구온도(℃)와 Si 실측(%) 사이에 유의한 상관이 있다",
+      "assumptions": {
+        "normality_x": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9994640420348727,
+          "p_value": 0.6237036509913274,
+          "pass": true
+        },
+        "normality_y": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995649616308198,
+          "p_value": 0.8031211872910142,
+          "pass": true
+        }
+      },
+      "test_name": "Pearson",
+      "statistic": 0.5192795821186146,
+      "p_value": 1.1929068237453412e-198,
+      "conclusion": "H0 기각",
+      "interpretation": "유의한 상관이 있다 (α=0.05)",
+      "effect_size": {
+        "name": "r²",
+        "value": 0.26965128440528296
+      },
+      "posthoc": null,
+      "group_stats": {
+        "n": 2880,
+        "r": 0.5192795821186146
+      },
+      "figure_path": "harnessda/figures/stat_h1_scatter.png"
+    },
+    {
+      "title": "슬래그염기도(CaO-SiO2)와 S 실측(%)의 상관분석",
+      "question": "슬래그염기도(CaO-SiO2)와 S 실측(%) 사이에 유의한 상관관계가 있는가?",
+      "x_var": "슬래그염기도(CaO-SiO2)",
+      "y_var": "S 실측(%)",
+      "h0": "슬래그염기도(CaO-SiO2)와 S 실측(%) 사이에 유의한 상관이 없다",
+      "h1": "슬래그염기도(CaO-SiO2)와 S 실측(%) 사이에 유의한 상관이 있다",
+      "assumptions": {
+        "normality_x": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995418257142373,
+          "p_value": 0.7640215567536702,
+          "pass": true
+        },
+        "normality_y": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995344815798989,
+          "p_value": 0.7512157623396943,
+          "pass": true
+        }
+      },
+      "test_name": "Pearson",
+      "statistic": -0.7274658312466846,
+      "p_value": 0.0,
+      "conclusion": "H0 기각",
+      "interpretation": "유의한 상관이 있다 (α=0.05)",
+      "effect_size": {
+        "name": "r²",
+        "value": 0.5292065356314298
+      },
+      "posthoc": null,
+      "group_stats": {
+        "n": 2880,
+        "r": -0.7274658312466846
+      },
+      "figure_path": "harnessda/figures/stat_h2_scatter.png"
+    },
+    {
+      "title": "고로번호에 따른 Si 실측(%) 차이 검정",
+      "question": "고로번호 그룹 간 Si 실측(%)에 유의한 차이가 있는가?",
+      "x_var": "고로번호",
+      "y_var": "Si 실측(%)",
+      "h0": "고로번호 그룹 간 Si 실측(%)의 평균 차이가 없다",
+      "h1": "고로번호 그룹 간 Si 실측(%)의 평균 차이가 있다 (최소 한 쌍)",
+      "assumptions": {
+        "normality": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995649616308198,
+          "p_value": 0.8031211872910142,
+          "pass": true
+        },
+        "equal_variance": {
+          "test": "Levene",
+          "statistic": 1.1482589011056306,
+          "p_value": 0.32818890417510216,
+          "pass": true
+        }
+      },
+      "test_name": "One-way ANOVA",
+      "statistic": 0.3840609094165975,
+      "p_value": 0.7645015371749148,
+      "conclusion": "H0 기각할 수 없음",
+      "interpretation": "그룹 간 유의한 차이가 있다고 볼 수 없다 (α=0.05)",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.00040045943178339537
+      },
+      "posthoc": null,
+      "group_stats": {
+        "1": {
+          "n": 864,
+          "mean": 0.44826620370370374,
+          "std": 0.04708321992547979
+        },
+        "2": {
+          "n": 864,
+          "mean": 0.4506840277777777,
+          "std": 0.04727241702679041
+        },
+        "3": {
+          "n": 576,
+          "mean": 0.4496006944444445,
+          "std": 0.04826957288172762
+        },
+        "4": {
+          "n": 576,
+          "mean": 0.44938541666666665,
+          "std": 0.044672582737485644
+        }
+      },
+      "figure_path": "harnessda/figures/stat_h3_boxplot.png"
+    },
+    {
+      "title": "고로번호에 따른 S 실측(%) 차이 검정",
+      "question": "고로번호 그룹 간 S 실측(%)에 유의한 차이가 있는가?",
+      "x_var": "고로번호",
+      "y_var": "S 실측(%)",
+      "h0": "고로번호 그룹 간 S 실측(%)의 평균 차이가 없다",
+      "h1": "고로번호 그룹 간 S 실측(%)의 평균 차이가 있다 (최소 한 쌍)",
+      "assumptions": {
+        "normality": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995344815798989,
+          "p_value": 0.7512157623396943,
+          "pass": true
+        },
+        "equal_variance": {
+          "test": "Levene",
+          "statistic": 0.2852385672801242,
+          "p_value": 0.8360941305586655,
+          "pass": true
+        }
+      },
+      "test_name": "One-way ANOVA",
+      "statistic": 2.3107307135785877,
+      "p_value": 0.07432529993910877,
+      "conclusion": "H0 기각할 수 없음",
+      "interpretation": "그룹 간 유의한 차이가 있다고 볼 수 없다 (α=0.05)",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.0024045630208139597
+      },
+      "posthoc": null,
+      "group_stats": {
+        "1": {
+          "n": 864,
+          "mean": 0.025114467592592594,
+          "std": 0.004352352646458574
+        },
+        "2": {
+          "n": 864,
+          "mean": 0.024620717592592593,
+          "std": 0.004362468714083479
+        },
+        "3": {
+          "n": 576,
+          "mean": 0.02508940972222222,
+          "std": 0.004332308652748931
+        },
+        "4": {
+          "n": 576,
+          "mean": 0.024810416666666668,
+          "std": 0.0044324673143809595
+        }
+      },
+      "figure_path": "harnessda/figures/stat_h4_boxplot.png"
+    },
+    {
+      "title": "풍구온도(℃)와 S 실측(%)의 상관분석",
+      "question": "풍구온도(℃)와 S 실측(%) 사이에 유의한 상관관계가 있는가?",
+      "x_var": "풍구온도(℃)",
+      "y_var": "S 실측(%)",
+      "h0": "풍구온도(℃)와 S 실측(%) 사이에 유의한 상관이 없다",
+      "h1": "풍구온도(℃)와 S 실측(%) 사이에 유의한 상관이 있다",
+      "assumptions": {
+        "normality_x": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9994640420348727,
+          "p_value": 0.6237036509913274,
+          "pass": true
+        },
+        "normality_y": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995344815798989,
+          "p_value": 0.7512157623396943,
+          "pass": true
+        }
+      },
+      "test_name": "Pearson",
+      "statistic": 0.014957335081707724,
+      "p_value": 0.42232667122075596,
+      "conclusion": "H0 기각할 수 없음",
+      "interpretation": "유의한 상관이 있다고 볼 수 없다 (α=0.05)",
+      "effect_size": {
+        "name": "r²",
+        "value": 0.00022372187274648461
+      },
+      "posthoc": null,
+      "group_stats": {
+        "n": 2880,
+        "r": 0.014957335081707724
+      },
+      "figure_path": "harnessda/figures/stat_h5_scatter.png"
+    },
+    {
+      "title": "교대(shift)에 따른 Si 실측(%) 차이 검정",
+      "question": "교대(shift) 그룹 간 Si 실측(%)에 유의한 차이가 있는가?",
+      "x_var": "교대(shift)",
+      "y_var": "Si 실측(%)",
+      "h0": "교대(shift) 그룹 간 Si 실측(%)의 평균 차이가 없다",
+      "h1": "교대(shift) 그룹 간 Si 실측(%)의 평균 차이가 있다 (최소 한 쌍)",
+      "assumptions": {
+        "normality": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995649616308198,
+          "p_value": 0.8031211872910142,
+          "pass": true
+        },
+        "equal_variance": {
+          "test": "Levene",
+          "statistic": 0.4068814033902078,
+          "p_value": 0.6657614400062318,
+          "pass": true
+        }
+      },
+      "test_name": "One-way ANOVA",
+      "statistic": 0.5197716097127999,
+      "p_value": 0.5947121761268456,
+      "conclusion": "H0 기각할 수 없음",
+      "interpretation": "그룹 간 유의한 차이가 있다고 볼 수 없다 (α=0.05)",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.00036119837959653446
+      },
+      "posthoc": null,
+      "group_stats": {
+        "심야": {
+          "n": 960,
+          "mean": 0.448221875,
+          "std": 0.04703409380245046
+        },
+        "야간": {
+          "n": 960,
+          "mean": 0.45014791666666665,
+          "std": 0.04718733715019729
+        },
+        "주간": {
+          "n": 960,
+          "mean": 0.45007708333333335,
+          "std": 0.04650938856646461
+        }
+      },
+      "figure_path": "harnessda/figures/stat_h6_boxplot.png"
+    },
+    {
+      "title": "교대(shift)에 따른 S 실측(%) 차이 검정",
+      "question": "교대(shift) 그룹 간 S 실측(%)에 유의한 차이가 있는가?",
+      "x_var": "교대(shift)",
+      "y_var": "S 실측(%)",
+      "h0": "교대(shift) 그룹 간 S 실측(%)의 평균 차이가 없다",
+      "h1": "교대(shift) 그룹 간 S 실측(%)의 평균 차이가 있다 (최소 한 쌍)",
+      "assumptions": {
+        "normality": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995344815798989,
+          "p_value": 0.7512157623396943,
+          "pass": true
+        },
+        "equal_variance": {
+          "test": "Levene",
+          "statistic": 0.4974106512833961,
+          "p_value": 0.6081555002555075,
+          "pass": true
+        }
+      },
+      "test_name": "One-way ANOVA",
+      "statistic": 0.34204562297150914,
+      "p_value": 0.7103446787480604,
+      "conclusion": "H0 기각할 수 없음",
+      "interpretation": "그룹 간 유의한 차이가 있다고 볼 수 없다 (α=0.05)",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.00023772284387436156
+      },
+      "posthoc": null,
+      "group_stats": {
+        "심야": {
+          "n": 960,
+          "mean": 0.02490677083333333,
+          "std": 0.004363048674854465
+        },
+        "야간": {
+          "n": 960,
+          "mean": 0.024979791666666664,
+          "std": 0.00442272398602911
+        },
+        "주간": {
+          "n": 960,
+          "mean": 0.024815,
+          "std": 0.0043305556802793795
+        }
+      },
+      "figure_path": "harnessda/figures/stat_h7_boxplot.png"
+    },
+    {
+      "title": "요일에 따른 Si 실측(%) 차이 검정",
+      "question": "요일 그룹 간 Si 실측(%)에 유의한 차이가 있는가?",
+      "x_var": "요일",
+      "y_var": "Si 실측(%)",
+      "h0": "요일 그룹 간 Si 실측(%)의 평균 차이가 없다",
+      "h1": "요일 그룹 간 Si 실측(%)의 평균 차이가 있다 (최소 한 쌍)",
+      "assumptions": {
+        "normality": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995649616308198,
+          "p_value": 0.8031211872910142,
+          "pass": true
+        },
+        "equal_variance": {
+          "test": "Levene",
+          "statistic": 0.6904493492742831,
+          "p_value": 0.6573865820505622,
+          "pass": true
+        }
+      },
+      "test_name": "One-way ANOVA",
+      "statistic": 1.4675469790236253,
+      "p_value": 0.18526512729806013,
+      "conclusion": "H0 기각할 수 없음",
+      "interpretation": "그룹 간 유의한 차이가 있다고 볼 수 없다 (α=0.05)",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.0030554742645260446
+      },
+      "posthoc": null,
+      "group_stats": {
+        "0": {
+          "n": 480,
+          "mean": 0.45326666666666665,
+          "std": 0.04596184710049074
+        },
+        "1": {
+          "n": 480,
+          "mean": 0.4481083333333334,
+          "std": 0.04549020880609609
+        },
+        "2": {
+          "n": 384,
+          "mean": 0.4447291666666667,
+          "std": 0.0454779546334143
+        },
+        "3": {
+          "n": 384,
+          "mean": 0.4491666666666667,
+          "std": 0.04699427417840982
+        },
+        "4": {
+          "n": 384,
+          "mean": 0.4521328125,
+          "std": 0.046691480379256675
+        },
+        "5": {
+          "n": 384,
+          "mean": 0.4488020833333333,
+          "std": 0.04810581214704092
+        },
+        "6": {
+          "n": 384,
+          "mean": 0.44956770833333337,
+          "std": 0.049620230658286926
+        }
+      },
+      "figure_path": "harnessda/figures/stat_h8_boxplot.png"
+    },
+    {
+      "title": "요일에 따른 S 실측(%) 차이 검정",
+      "question": "요일 그룹 간 S 실측(%)에 유의한 차이가 있는가?",
+      "x_var": "요일",
+      "y_var": "S 실측(%)",
+      "h0": "요일 그룹 간 S 실측(%)의 평균 차이가 없다",
+      "h1": "요일 그룹 간 S 실측(%)의 평균 차이가 있다 (최소 한 쌍)",
+      "assumptions": {
+        "normality": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995344815798989,
+          "p_value": 0.7512157623396943,
+          "pass": true
+        },
+        "equal_variance": {
+          "test": "Levene",
+          "statistic": 1.442758778767227,
+          "p_value": 0.1942673191202097,
+          "pass": true
+        }
+      },
+      "test_name": "One-way ANOVA",
+      "statistic": 0.664435087767351,
+      "p_value": 0.6784872651909869,
+      "conclusion": "H0 기각할 수 없음",
+      "interpretation": "그룹 간 유의한 차이가 있다고 볼 수 없다 (α=0.05)",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.0013856896351263743
+      },
+      "posthoc": null,
+      "group_stats": {
+        "0": {
+          "n": 480,
+          "mean": 0.024827083333333333,
+          "std": 0.004264980440719772
+        },
+        "1": {
+          "n": 480,
+          "mean": 0.024972916666666668,
+          "std": 0.004169894062569883
+        },
+        "2": {
+          "n": 384,
+          "mean": 0.024579427083333338,
+          "std": 0.00443252875118705
+        },
+        "3": {
+          "n": 384,
+          "mean": 0.025089322916666667,
+          "std": 0.004328396493879093
+        },
+        "4": {
+          "n": 384,
+          "mean": 0.024788541666666664,
+          "std": 0.0047419146052268685
+        },
+        "5": {
+          "n": 384,
+          "mean": 0.025067968750000003,
+          "std": 0.0043165669276278
+        },
+        "6": {
+          "n": 384,
+          "mean": 0.02497864583333333,
+          "std": 0.004386106407308496
+        }
+      },
+      "figure_path": "harnessda/figures/stat_h9_boxplot.png"
+    },
+    {
+      "title": "풍구온도_구간에 따른 Si 실측(%) 차이 검정",
+      "question": "풍구온도_구간 그룹 간 Si 실측(%)에 유의한 차이가 있는가?",
+      "x_var": "풍구온도_구간",
+      "y_var": "Si 실측(%)",
+      "h0": "풍구온도_구간 그룹 간 Si 실측(%)의 평균 차이가 없다",
+      "h1": "풍구온도_구간 그룹 간 Si 실측(%)의 평균 차이가 있다 (최소 한 쌍)",
+      "assumptions": {
+        "normality": {
+          "test": "Shapiro-Wilk",
+          "statistic": 0.9995649616308198,
+          "p_value": 0.8031211872910142,
+          "pass": true
+        },
+        "equal_variance": {
+          "test": "Levene",
+          "statistic": 5.8493894222885245,
+          "p_value": 0.002916039719941795,
+          "pass": false
+        }
+      },
+      "test_name": "Welch's ANOVA (Alexander-Govern)",
+      "statistic": 475.96169105869967,
+      "p_value": 4.4282485381478844e-104,
+      "conclusion": "H0 기각",
+      "interpretation": "그룹 간 유의한 차이가 있다 (α=0.05)",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.1709528287087693
+      },
+      "posthoc": {
+        "method": "Tamhane",
+        "matrix": {
+          "중온(1110-1180)": {
+            "중온(1110-1180)": 1.0,
+            "고온(1180-1251)": 0.0,
+            "저온(1040-1110)": 0.0
+          },
+          "고온(1180-1251)": {
+            "중온(1110-1180)": 0.0,
+            "고온(1180-1251)": 1.0,
+            "저온(1040-1110)": 0.0
+          },
+          "저온(1040-1110)": {
+            "중온(1110-1180)": 0.0,
+            "고온(1180-1251)": 0.0,
+            "저온(1040-1110)": 1.0
+          }
+        }
+      },
+      "group_stats": {
+        "고온(1180-1251)": {
+          "n": 441,
+          "mean": 0.4851541950113379,
+          "std": 0.039535669899725
+        },
+        "저온(1040-1110)": {
+          "n": 251,
+          "mean": 0.4042310756972112,
+          "std": 0.039444883004734824
+        },
+        "중온(1110-1180)": {
+          "n": 2188,
+          "mean": 0.44748354661791595,
+          "std": 0.04368988901389805
+        }
+      },
+      "figure_path": "harnessda/figures/stat_h10_boxplot.png"
+    }
+  ],
+  "summary": [
+    {
+      "h_num": 1,
+      "title": "풍구온도(℃)와 Si 실측(%)의 상관분석",
+      "test": "Pearson",
+      "statistic": 0.5192795821186146,
+      "p_value": 1.1929068237453412e-198,
+      "conclusion": "H0 기각",
+      "effect_size": {
+        "name": "r²",
+        "value": 0.26965128440528296
+      }
+    },
+    {
+      "h_num": 2,
+      "title": "슬래그염기도(CaO-SiO2)와 S 실측(%)의 상관분석",
+      "test": "Pearson",
+      "statistic": -0.7274658312466846,
+      "p_value": 0.0,
+      "conclusion": "H0 기각",
+      "effect_size": {
+        "name": "r²",
+        "value": 0.5292065356314298
+      }
+    },
+    {
+      "h_num": 3,
+      "title": "고로번호에 따른 Si 실측(%) 차이 검정",
+      "test": "One-way ANOVA",
+      "statistic": 0.3840609094165975,
+      "p_value": 0.7645015371749148,
+      "conclusion": "H0 기각할 수 없음",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.00040045943178339537
+      }
+    },
+    {
+      "h_num": 4,
+      "title": "고로번호에 따른 S 실측(%) 차이 검정",
+      "test": "One-way ANOVA",
+      "statistic": 2.3107307135785877,
+      "p_value": 0.07432529993910877,
+      "conclusion": "H0 기각할 수 없음",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.0024045630208139597
+      }
+    },
+    {
+      "h_num": 5,
+      "title": "풍구온도(℃)와 S 실측(%)의 상관분석",
+      "test": "Pearson",
+      "statistic": 0.014957335081707724,
+      "p_value": 0.42232667122075596,
+      "conclusion": "H0 기각할 수 없음",
+      "effect_size": {
+        "name": "r²",
+        "value": 0.00022372187274648461
+      }
+    },
+    {
+      "h_num": 6,
+      "title": "교대(shift)에 따른 Si 실측(%) 차이 검정",
+      "test": "One-way ANOVA",
+      "statistic": 0.5197716097127999,
+      "p_value": 0.5947121761268456,
+      "conclusion": "H0 기각할 수 없음",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.00036119837959653446
+      }
+    },
+    {
+      "h_num": 7,
+      "title": "교대(shift)에 따른 S 실측(%) 차이 검정",
+      "test": "One-way ANOVA",
+      "statistic": 0.34204562297150914,
+      "p_value": 0.7103446787480604,
+      "conclusion": "H0 기각할 수 없음",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.00023772284387436156
+      }
+    },
+    {
+      "h_num": 8,
+      "title": "요일에 따른 Si 실측(%) 차이 검정",
+      "test": "One-way ANOVA",
+      "statistic": 1.4675469790236253,
+      "p_value": 0.18526512729806013,
+      "conclusion": "H0 기각할 수 없음",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.0030554742645260446
+      }
+    },
+    {
+      "h_num": 9,
+      "title": "요일에 따른 S 실측(%) 차이 검정",
+      "test": "One-way ANOVA",
+      "statistic": 0.664435087767351,
+      "p_value": 0.6784872651909869,
+      "conclusion": "H0 기각할 수 없음",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.0013856896351263743
+      }
+    },
+    {
+      "h_num": 10,
+      "title": "풍구온도_구간에 따른 Si 실측(%) 차이 검정",
+      "test": "Welch's ANOVA (Alexander-Govern)",
+      "statistic": 475.96169105869967,
+      "p_value": 4.4282485381478844e-104,
+      "conclusion": "H0 기각",
+      "effect_size": {
+        "name": "η²",
+        "value": 0.1709528287087693
+      }
+    }
+  ]
+}

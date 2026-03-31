@@ -1,0 +1,62 @@
+{
+  "before": {
+    "shape": [
+      2880,
+      15
+    ],
+    "missing": 0,
+    "duplicates": 0,
+    "memory_mb": 0.615
+  },
+  "steps": [
+    {
+      "step": "측정일시 타입 변환",
+      "before": "object",
+      "after": "datetime64[ns]",
+      "reason": "시계열 분석 및 시간 피처 생성을 위해 datetime으로 변환"
+    },
+    {
+      "step": "고로번호 타입 변환",
+      "before": "int64",
+      "after": "category",
+      "reason": "고로번호는 수치 크기가 아닌 설비 식별자 — 범주형이 적합"
+    },
+    {
+      "step": "중복 검사",
+      "count": 0,
+      "action": "처리 없음 (0건)",
+      "reason": "EDA에서 중복 0건 확인 — 재검증에서도 동일"
+    },
+    {
+      "step": "결측값 검사",
+      "count": 0,
+      "action": "처리 없음 (0건)",
+      "reason": "EDA에서 결측값 0건 확인 — 재검증에서도 동일"
+    }
+  ],
+  "outlier_treatment": {
+    "policy": "이상치 탐지만 수행, 제거 안 함",
+    "reason": "비율이 1% 이하로 낮고, 도메인 전문가 판단 없이 자동 제거 시 실제 공정 이상 신호를 손실할 위험이 있음",
+    "detected": {
+      "노정압력_상부(kPa)": {
+        "lower_bound": 207.3,
+        "upper_bound": 252.9,
+        "n_outliers": 8,
+        "pct": 0.28,
+        "min_val": 201.1,
+        "max_val": 256.2
+      },
+      "노정압력_하부(kPa)": {
+        "lower_bound": 221.65,
+        "upper_bound": 268.45,
+        "n_outliers": 11,
+        "pct": 0.38,
+        "min_val": 218.7,
+        "max_val": 272.5
+      },
+      "풍구온도(℃)": {
+        "lower_bound": 1073.625,
+        "upper_bound": 1226.625,
+        "n_outliers": 29,
+        "pct": 1.01,
+        "min_val": 
