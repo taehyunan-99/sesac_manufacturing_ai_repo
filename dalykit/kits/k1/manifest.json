@@ -1,0 +1,9 @@
+{
+  "kit": "k1",
+  "based_on": null,
+  "start_stage": "eda",
+  "copied_inputs": {
+    "raw": "../../data/raw/용선품질_Si-S_예측.csv"
+  },
+  "notes": "초기 dalykit 프로토타입 산출물을 0.2.3 표준 구조로 마이그레이션한 결과물"
+}

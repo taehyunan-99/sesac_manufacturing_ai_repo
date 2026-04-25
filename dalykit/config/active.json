@@ -1,0 +1,12 @@
+{
+  "kit": "k1",
+  "raw_data": "용선품질_Si-S_예측.csv",
+  "start_stage": "eda",
+  "stages_completed": ["eda", "clean", "stat", "feature", "model"],
+  "artifacts": {
+    "eda": "kits/k1/eda/eda_results.json",
+    "clean": "kits/k1/clean/clean_results.json",
+    "stat": "kits/k1/stat/stat_results.json"
+  },
+  "last_updated": "2026-04-25"
+}
