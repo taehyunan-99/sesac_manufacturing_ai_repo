@@ -121,9 +121,10 @@ ax.set_title('S 실측(%) 분포', fontweight='bold')
 ax.legend()
 save_fig('dist_S.png')
 
-# 상관관계 히트맵 (전체)
+# 상관관계 히트맵 (좌하단 삼각형만 표시)
 fig, ax = plt.subplots(figsize=(13, 10))
-sns.heatmap(corr_all, annot=True, fmt='.2f', cmap='RdYlBu_r', center=0,
+mask = np.triu(np.ones_like(corr_all, dtype=bool))
+sns.heatmap(corr_all, mask=mask, annot=True, fmt='.2f', cmap='RdYlBu_r', center=0,
             linewidths=0.5, ax=ax, annot_kws={'size': 9})
 ax.set_title('전체 변수 상관관계 히트맵', fontweight='bold', fontsize=13)
 plt.tight_layout()
